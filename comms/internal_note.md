@@ -1,0 +1,5 @@
+- What happened: ALPHA timezone reverted to IST by ops-bot (Oct 26), BETA min_sprint_score lowered 65→40 (Jul 20), GAMMA switched to unapproved WhatsApp template v3 (Oct 19), and matching agent ignored active deployments, min_sprint_score, and min_confidence.
+- Impact: ALPHA met 24/42 (57.1%, W5 & W7 16.7%; 22 double-deployed schedules, 5 attended); BETA retained 42/50 (84.0%, W3 55.6%); GAMMA no-shows 26/138 (18.8%, 111/111 v3 reminders failed).
+- Fixes completed: Restored remediated YAMLs (ALPHA LA tz, BETA score 65, GAMMA template v2), deployed idempotent out-of-order-safe webhook ingestion with dead-lettering, and shipped automated daily digest + config validator.
+- Remaining engineering issues: BUG-1 (stale deployed status in search index), BUG-2 (agent drops min_sprint_score & min_confidence), BUG-3 (weekend/off-hours scheduler & CI config gate), BUG-4 (producer schema/data drift).
+- Action required & owner: Matching Eng to deploy live deployment check & pass min_sprint_score/confidence (ETA Dec 1); Comms/Ops Eng to enable weekend guard & request Meta approval for v3 (ETA Dec 3); Account Lead to send ALPHA update Dec 1 10:00 AM PT.

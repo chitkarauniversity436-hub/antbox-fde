@@ -1,0 +1,25 @@
+account,week_start,week_end,timezone,metric_name,numerator,denominator,pending,metric_pct,target,status
+ALPHA,2026-10-05,2026-10-11,America/Los_Angeles,requirements_met_pct,5,6,0,83.3,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-10-12,2026-10-18,America/Los_Angeles,requirements_met_pct,5,6,0,83.3,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-10-19,2026-10-25,America/Los_Angeles,requirements_met_pct,5,6,0,83.3,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-10-26,2026-11-01,America/Los_Angeles,requirements_met_pct,4,6,0,66.7,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-11-02,2026-11-08,America/Los_Angeles,requirements_met_pct,1,6,0,16.7,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-11-09,2026-11-15,America/Los_Angeles,requirements_met_pct,3,6,0,50.0,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-11-16,2026-11-22,America/Los_Angeles,requirements_met_pct,1,6,0,16.7,100% (>=3 candidates in 5 business days),BREACH
+ALPHA,2026-11-23,2026-11-29,America/Los_Angeles,requirements_met_pct,0,0,6,,100% (>=3 candidates in 5 business days),PENDING
+BETA,2026-10-05,2026-10-11,Europe/Berlin,day_90_retention_pct,6,6,0,100.0,>= 90.0%,PASS
+BETA,2026-10-12,2026-10-18,Europe/Berlin,day_90_retention_pct,5,6,0,83.3,>= 90.0%,BREACH
+BETA,2026-10-19,2026-10-25,Europe/Berlin,day_90_retention_pct,5,9,0,55.6,>= 90.0%,BREACH
+BETA,2026-10-26,2026-11-01,Europe/Berlin,day_90_retention_pct,6,7,0,85.7,>= 90.0%,BREACH
+BETA,2026-11-02,2026-11-08,Europe/Berlin,day_90_retention_pct,7,8,0,87.5,>= 90.0%,BREACH
+BETA,2026-11-09,2026-11-15,Europe/Berlin,day_90_retention_pct,3,3,0,100.0,>= 90.0%,PASS
+BETA,2026-11-16,2026-11-22,Europe/Berlin,day_90_retention_pct,5,6,0,83.3,>= 90.0%,BREACH
+BETA,2026-11-23,2026-11-29,Europe/Berlin,day_90_retention_pct,5,5,0,100.0,>= 90.0%,PASS
+GAMMA,2026-10-05,2026-10-11,Asia/Kolkata,no_show_rate_pct,1,10,0,10.0,< 10.0%,BREACH
+GAMMA,2026-10-12,2026-10-18,Asia/Kolkata,no_show_rate_pct,2,13,0,15.4,< 10.0%,BREACH
+GAMMA,2026-10-19,2026-10-25,Asia/Kolkata,no_show_rate_pct,1,10,0,10.0,< 10.0%,BREACH
+GAMMA,2026-10-26,2026-11-01,Asia/Kolkata,no_show_rate_pct,4,23,0,17.4,< 10.0%,BREACH
+GAMMA,2026-11-02,2026-11-08,Asia/Kolkata,no_show_rate_pct,4,26,0,15.4,< 10.0%,BREACH
+GAMMA,2026-11-09,2026-11-15,Asia/Kolkata,no_show_rate_pct,5,21,0,23.8,< 10.0%,BREACH
+GAMMA,2026-11-16,2026-11-22,Asia/Kolkata,no_show_rate_pct,2,14,0,14.3,< 10.0%,BREACH
+GAMMA,2026-11-23,2026-11-29,Asia/Kolkata,no_show_rate_pct,7,21,0,33.3,< 10.0%,BREACH

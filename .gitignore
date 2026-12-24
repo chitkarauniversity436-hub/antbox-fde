@@ -1,0 +1,32 @@
+.env
+.env.local
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.venv/
+venv/
+dist/
+build/
+*.zip
+dashboard/.streamlit/secrets.toml
+.DS_Store
+Thumbs.db
+
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Confidential assignment data
+data/

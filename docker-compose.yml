@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: antbox-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-antbox}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-antbox_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-antbox}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/alpha_metrics.sql:/docker-entrypoint-initdb.d/02_alpha_metrics.sql:ro
+      - ./sql/beta_metrics.sql:/docker-entrypoint-initdb.d/03_beta_metrics.sql:ro
+      - ./sql/gamma_metrics.sql:/docker-entrypoint-initdb.d/04_gamma_metrics.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-antbox} -d ${POSTGRES_DB:-antbox}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: antbox-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-antbox}:${POSTGRES_PASSWORD:-antbox_dev_password}@db:5432/${POSTGRES_DB:-antbox}
+      APP_ENV: docker
+      LOG_LEVEL: INFO
+      DATA_PACK_DIR: /app/data/antbox_fde_pack
+      ACCOUNT_CONFIG_DIR: /app/account_config
+      LLM_ENABLED: "false"
+    volumes:
+      - ./data:/app/data:ro
+      - ./account_config:/app/account_config:ro
+      - ./reports:/app/reports
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

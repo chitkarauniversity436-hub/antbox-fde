@@ -1,0 +1,26 @@
+From: accounts@antbox.example
+To: Dana Whitfield <dana.whitfield@alpha.example>
+Subject: Re: Interview pipeline - this is not working
+Date: Fri, 27 Nov 2026 17:30:00 -0800
+
+Hi Dana,
+
+Thank you for flagging this clearly. You were right to raise both issues, and here is what our investigation found.
+
+What happened:
+1. On October 26, an automated configuration sync accidentally changed ALPHA's timezone from Pacific Time to IST. That caused 66 interview slots to be booked between 7:00 PM and 2:00 AM Pacific (some on Sunday evenings), and 65 partner notices to go out in the evening.
+2. Separately, our matching index returned candidates who were already deployed with other partners as available. Across our records, 22 interview schedules involved already-deployed candidates, and 5 of those interviews were attended.
+
+Together, these issues drove our November fill performance down to 5 of 18 evaluated requirements meeting your 5-business-day target (with 6 newer roles still pending).
+
+What we have fixed:
+- We restored ALPHA's timezone to America/Los_Angeles and added automated configuration checks so future syncs cannot overwrite it.
+
+What remains in progress:
+- Our engineering team is adding a hard pre-scheduling check against live deployment records to block double-booked candidates before slots are sent.
+- We are also updating the notification scheduler so partner notices are not sent on weekends or outside business hours.
+
+We will share the next update by Tuesday, December 1, 2026, at 10:00 AM PT, including confirmation that the deployment check is live and a review of next week's scheduled slots.
+
+Best regards,
+AntBox Accounts Engineering Team
